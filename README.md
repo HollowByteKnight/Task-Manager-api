@@ -1,79 +1,58 @@
-![CI](https://github.com/HollowByteKnight/Task-Manager-Api/actions/workflows/ci.yml/badge.svg)
+# Task Manager API | 任务管理 API
 
-# Task Manager API
+A production-style **RESTful Task Management API** built with Flask, PostgreSQL, Docker, and JWT.  
+一个使用 Flask、PostgreSQL、Docker 和 JWT 构建的**生产级任务管理 API 项目**。
+---
 
-A production-style **RESTful Task Management API** built with **Flask**, **PostgreSQL**, **JWT authentication**, **Docker Compose**, and **pytest**.
+## 🚀 Highlights | 项目亮点
 
-This project is designed as a **backend portfolio project for internship applications**, demonstrating real-world backend engineering practices such as authentication, authorization, database modeling, containerization, and automated testing.
+- JWT-based authentication and protected routes  
+  使用 JWT 实现用户身份验证与受保护接口
+
+- Per-user task authorization  
+  实现用户级别的数据隔离，用户只能访问自己的任务
+
+- RESTful task CRUD APIs  
+  任务的增删改查接口符合 REST 设计规范
+
+- PostgreSQL persistence with migrations  
+  使用 PostgreSQL 存储数据，支持数据库迁移
+
+- Dockerized local development  
+  提供 Docker Compose 本地一键运行环境
+
+- Automated tests with coverage  
+  配备测试代码与覆盖率报告，提升代码质量
+
+- CI-ready with GitHub Actions  
+  支持自动化测试工作流，可展示 Badge
 
 ---
 
-## 🚀 Highlights
+## ⚡ Quick Start (Docker) | 快速开始（推荐）
 
-- JWT-based authentication and protected routes
-- Per-user authorization (users can only access their own tasks)
-- RESTful task CRUD APIs
-- PostgreSQL persistence with migrations
-- Dockerized local development
-- Automated tests with high coverage
-- CI-ready (GitHub Actions)
-
----
-
-## 🛠 Tech Stack
-
-- **Language:** Python 3.11
-- **Framework:** Flask
-- **Database:** PostgreSQL (SQLAlchemy ORM)
-- **Authentication:** JWT (flask-jwt-extended)
-- **Migrations:** Flask-Migrate (Alembic)
-- **Containerization:** Docker, Docker Compose
-- **Testing:** pytest, pytest-cov
-
----
-
-## 📁 Project Structure
-
-```text
-task-manager-api/
-├── app/
-│   ├── __init__.py        # App factory & blueprint registration
-│   ├── config.py          # Configuration
-│   ├── extensions.py      # DB, JWT, Migrate instances
-│   ├── models.py          # User & Task models
-│   └── routes/
-│       ├── auth.py        # Auth endpoints
-│       └── tasks.py       # Task CRUD endpoints
-├── migrations/            # Alembic migrations
-├── tests/                 # pytest test cases
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
-```
-
----
-
-## ⚡ Quick Start (Docker)
-
-### 1️⃣ Build & Run
+### 1️⃣ Build & Run | 构建并运行
 
 ```bash
 docker compose up --build
 ```
 
-Services started:
+Services started:  
+服务启动后包含：
 
 - Flask API: http://localhost:5001
-- PostgreSQL database
+- PostgreSQL database: localhost:5432
 
-### 2️⃣ Health Check
+---
+
+### 2️⃣ Health Check | 健康检查
 
 ```bash
 curl http://localhost:5001/health
 ```
 
-Expected response:
+Expected response:  
+预期返回：
 
 ```json
 {"status": "ok"}
@@ -81,9 +60,9 @@ Expected response:
 
 ---
 
-## 🔐 Authentication
+## 🔐 Authentication | 用户认证
 
-### Register
+### Register | 注册
 
 **POST** `/api/auth/register`
 
@@ -94,11 +73,18 @@ Expected response:
 }
 ```
 
-### Login
+### Login | 登录
 
 **POST** `/api/auth/login`
 
-Response:
+```json
+{
+  "email": "test@test.com",
+  "password": "123456"
+}
+```
+
+Response | 响应：
 
 ```json
 {
@@ -107,7 +93,7 @@ Response:
 }
 ```
 
-All protected endpoints require this header:
+Add this to request headers | 发送请求时需添加 Header：
 
 ```
 Authorization: Bearer <JWT_TOKEN>
@@ -115,48 +101,60 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
-## ✅ Task APIs (JWT Required)
+## ✅ Task APIs (JWT Required) | 任务接口（需登录）
 
-- **GET** `/api/tasks` — List current user's tasks
-- **POST** `/api/tasks` — Create a task
-- **GET** `/api/tasks/<id>` — Retrieve a task
-- **PUT** `/api/tasks/<id>` — Update a task
-- **DELETE** `/api/tasks/<id>` — Delete a task
+- `GET /api/tasks` — List current user's tasks | 查看当前用户所有任务
+- `POST /api/tasks` — Create a task | 创建任务
+- `GET /api/tasks/<id>` — Retrieve a task | 获取某个任务详情
+- `PUT /api/tasks/<id>` — Update a task | 更新任务
+- `DELETE /api/tasks/<id>` — Delete a task | 删除任务
 
-> Strict authorization is enforced: users cannot access or modify tasks owned by others.
+Authorization is strictly enforced.  
+系统严格限制用户只能访问属于自己的任务。
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing | 自动化测试
 
-Run tests inside Docker:
+Run tests inside Docker:  
+在 Docker 容器中运行测试：
 
 ```bash
 docker compose exec api pytest -q --cov=app
 ```
 
-Coverage focuses on:
+Coverage includes:  
+覆盖测试内容包括：
 
-- Authentication flow
-- Task ownership enforcement
-- CRUD behavior
-
----
-
-## 🔍 Design Notes
-
-- Passwords are securely hashed using Werkzeug
-- JWT identity is derived from authenticated user context
-- Authorization checks are enforced at the route level
-- Clean separation of concerns using Flask Blueprints
-- Tests prevent cross-user data access regressions
+- Authentication flow | 登录注册流程
+- Task ownership rules | 任务所属用户验证
+- CRUD logic correctness | 增删改查逻辑验证
 
 ---
 
-## 📌 Possible Improvements
+## 🔍 Design Notes | 设计说明
 
-- Refresh token support
-- Pagination and filtering for task lists
-- Role-based access control (RBAC)
-- OpenAPI / Swagger documentation
-- Cloud deployment (AWS / GCP / Render)
+- Passwords are securely hashed using Werkzeug  
+  使用 Werkzeug 安全加密用户密码
+
+- JWT identity is derived from user ID  
+  登录身份通过用户 ID 表示
+
+- Route-level protection using decorators  
+  使用装饰器对接口进行权限控制
+
+- Clean separation via Flask Blueprints  
+  使用 Flask 蓝图组织代码结构清晰
+
+- Tests guard against cross-user access  
+  测试确保用户间任务不可访问
+
+---
+
+## 📌 Possible Improvements | 后续可扩展点
+
+- ✅ Refresh token support | 支持刷新 Token 机制
+- ✅ Pagination & filtering | 支持分页和筛选任务
+- ✅ Role-based access (RBAC) | 添加角色权限控制
+- ✅ OpenAPI / Swagger Docs | 集成 Swagger 接口文档
+- ✅ Cloud deployment | 部署至 Render / GCP / AWS 等平台
