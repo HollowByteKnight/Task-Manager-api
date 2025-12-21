@@ -43,6 +43,19 @@ Services started:
 - Flask API: http://localhost:5001
 - PostgreSQL database: localhost:5432
 
+### 🐳 离线 Docker 镜像包
+
+如果你无法构建镜像，可以使用我打包好的 `.tar` 文件：
+
+[📦 下载镜像：task-manager-api.tar](https://github.com/HollowByteKnight/Task-Manager-Api/releases/tag/v1.0.0)
+
+加载镜像后运行：
+
+```bash
+docker load < task-manager-api.tar
+docker compose up
+
+
 ---
 
 ### 2️⃣ Health Check | 健康检查
