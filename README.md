@@ -1,3 +1,5 @@
+![CI](https://github.com/HollowByteKnight/Task-Manager-Api/actions/workflows/ci.yml/badge.svg)
+
 # Task Manager API
 
 A production-style **RESTful Task Management API** built with **Flask**, **PostgreSQL**, **JWT authentication**, **Docker Compose**, and **pytest**.
